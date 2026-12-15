@@ -1,81 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miner Design — Contacto</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- build: final-clean-v1 -->
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <title>Contacto — Miner Design</title>
+  <meta name="description" content="Contactá a Lucas Miner para propuestas de trabajo, colaboraciones o consultas.">
+  <meta property="og:title" content="Contacto — Miner Design">
+  <meta property="og:description" content="Contactá a Lucas Miner para propuestas de trabajo, colaboraciones o consultas.">
+  <meta property="og:image" content="https://minerdesign.xyz/assets/portfolio/gta-scene/final.webp">
+  <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/dm-sans-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="brand">
-      <img src="assets/logo-miner.svg" alt="Miner Design Logo" />
-      <span class="brand-wordmark">
-        <span>MINER</span>
-        <span>DESIGN</span>
-      </span>
-    </a>
-
-    <nav class="nav">
-      <a href="tutoriales.html" class="">Videos</a>
-      <a href="portfolio.html" class="">Portfolio</a>
-      <a href="archivos.html" class="">Archivos</a>
-      <a href="cursos.html" class="">Cursos</a>
-      <a href="contacto.html" class="nav-button active">Contacto</a>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="top"><div class="shell bar">
+    <a class="brand" href="index.html"><img src="assets/logo-miner.svg" width="33" height="33" alt="">Miner <span>Design</span></a>
+    <nav id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="tutoriales.html">Videos</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="archivos.html">Archivos</a>
+      <a href="cursos.html">Cursos</a>
     </nav>
-  </header>
-  <main class="inner-page">
-    <section class="page-hero contact-hero">
-      <h1>Contacto</h1>
-      <p>Escribime por consultas, colaboraciones, cursos o recursos para la comunidad.</p>
-    </section>
-
-    <section class="contact-section">
-      <form class="contact-form" data-contact-form>
-        <div class="form-row">
-          <label for="name">Nombre</label>
-          <input id="name" name="name" type="text" placeholder="Tu nombre" required />
-        </div>
-
-        <div class="form-row">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="tu@email.com" required />
-        </div>
-
-        <div class="form-row">
-          <label for="subject">Asunto</label>
-          <input id="subject" name="subject" type="text" placeholder="Consulta desde Miner Design" />
-        </div>
-
-        <div class="form-row">
-          <label for="message">Mensaje</label>
-          <textarea id="message" name="message" rows="8" placeholder="Escribí tu mensaje..." required></textarea>
-        </div>
-
-        <button type="submit" class="button primary contact-submit">Enviar email</button>
-
-        <p class="contact-note">
-          Por ahora este formulario abre tu app de correo para enviarme el mensaje a
-          <strong>contact.miner3d@gmail.com</strong>.
-        </p>
+    <a class="btn contact" href="contacto.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 7 10-7"/></svg>Contacto</a>
+    <button class="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
+  </div></header>
+  <main id="main" class="shell">
+    <section class="reach">
+      <div><h1>Contacto</h1><p>Para propuestas de trabajo, colaboraciones y consultas sobre los cursos o archivos.</p>
+        <div class="address"><a href="mailto:contact.miner3d@gmail.com">contact.miner3d@gmail.com</a><button data-copy aria-label="Copiar correo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9z M5 15H3V3h11v2"/></svg></button></div>
+        <span role="status"></span>
+      </div>
+      <form data-contact-form>
+        <label>Nombre<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Asunto<input name="subject" placeholder="Consulta desde Miner Design"></label>
+        <label>Mensaje<textarea name="message" rows="6" required></textarea></label>
+        <div class="row"><p>Se abrirá tu aplicación de correo.</p><button class="btn primary" type="submit">Preparar email <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div>
       </form>
     </section>
   </main>
-
-  <footer class="footer" id="contacto">
-    <a href="index.html" class="brand footer-brand-lockup">
-      <img src="assets/logo-miner.svg" alt="Miner Design logo" />
-      <span class="brand-wordmark">
-        <span>MINER</span>
-        <span>DESIGN</span>
-      </span>
-    </a>
-
-    <div class="footer-socials">
-      <a href="https://www.youtube.com/@MinerDesign" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+  <footer id="contacto"><div class="shell foot">
+    <a class="brand" href="index.html"><img src="assets/logo-miner.svg" width="33" height="33" alt="">Miner <span>Design</span></a>
+    <a class="direct" href="mailto:contact.miner3d@gmail.com">contact.miner3d@gmail.com</a>
+    <div class="socials"><a href="https://www.youtube.com/@MinerDesign" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M23 12s0-3.4-.4-5c-.2-1-.9-1.8-1.9-2C18.9 4.5 12 4.5 12 4.5s-6.9 0-8.7.5c-1 .2-1.7 1-1.9 2C1 8.6 1 12 1 12s0 3.4.4 5c.2 1 .9 1.8 1.9 2 1.8.5 8.7.5 8.7.5s6.9 0 8.7-.5c1-.2 1.7-1 1.9-2 .4-1.6.4-5 .4-5z"></path>
           <path d="M10 15.5v-7l6 3.5-6 3.5z" class="social-icon-cut"></path>
@@ -102,31 +74,7 @@
           <circle cx="9.3" cy="12.2" r="1.4" class="discord-eye"></circle>
           <circle cx="14.7" cy="12.2" r="1.4" class="discord-eye"></circle>
         </svg>
-      </a>
-    </div>
-  </footer>
-  <script>
-    const form = document.querySelector('[data-contact-form]');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const name = document.querySelector('#name').value.trim();
-      const email = document.querySelector('#email').value.trim();
-      const subject = document.querySelector('#subject').value.trim() || 'Contacto desde Miner Design';
-      const message = document.querySelector('#message').value.trim();
-
-      const body = [
-        `Nombre: ${name}`,
-        `Email: ${email}`,
-        '',
-        message
-      ].join('\n');
-
-      const mailto = `mailto:contact.miner3d@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
-    });
-  </script>
-  <script src="script.js"></script>
+      </a></div>
+  </div></footer>
 </body>
 </html>

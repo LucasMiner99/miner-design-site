@@ -1,69 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miner Design — Cursos</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- build: final-clean-v1 -->
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <title>Cursos — Miner Design</title>
+  <meta name="description" content="Aprendé Blender a tu ritmo con proyectos guiados.">
+  <meta property="og:title" content="Cursos — Miner Design">
+  <meta property="og:description" content="Aprendé Blender a tu ritmo con proyectos guiados.">
+  <meta property="og:image" content="https://minerdesign.xyz/assets/portfolio/gta-scene/final.webp">
+  <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/dm-sans-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="brand">
-      <img src="assets/logo-miner.svg" alt="Miner Design Logo" />
-      <span class="brand-wordmark">
-        <span>MINER</span>
-        <span>DESIGN</span>
-      </span>
-    </a>
-
-    <nav class="nav">
-      <a href="tutoriales.html" class="">Videos</a>
-      <a href="portfolio.html" class="">Portfolio</a>
-      <a href="archivos.html" class="">Archivos</a>
-      <a href="cursos.html" class="active">Cursos</a>
-      <a href="contacto.html" class="nav-button ">Contacto</a>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="top"><div class="shell bar">
+    <a class="brand" href="index.html"><img src="assets/logo-miner.svg" width="33" height="33" alt="">Miner <span>Design</span></a>
+    <nav id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="tutoriales.html">Videos</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="archivos.html">Archivos</a>
+      <a href="cursos.html" aria-current="page">Cursos</a>
     </nav>
-  </header>
-  <main class="inner-page">
-    <section class="page-hero">
-      <h1>Cursos</h1>
-      <p>Aprendé a tu ritmo con cursos completos y recursos pensados para artistas 3D.</p>
-    </section>
-
-    <section class="section page-listing">
-      <div class="grid cards-4" data-gumroad-grid data-type="course">
-        <article class="card product-card">
-          <div class="thumb thumb-lowpoly"></div>
-          <span class="badge green">Curso</span>
-          <h3>Blender para Principiantes</h3>
-          <p>Aprendé Blender desde cero con una guía clara para empezar a modelar, iluminar y renderizar tus primeras escenas.</p>
-          <a href="https://minerdesign.gumroad.com/l/md_blender_principiantes" class="download green-button" target="_blank" rel="noopener noreferrer">
-            Ver curso
-            <span class="icon icon-stroke">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m13 6 6 6-6 6"></path>
-              </svg>
-            </span>
-          </a>
-        </article>
-      </div>
-    </section>
+    <a class="btn contact" href="contacto.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 7 10-7"/></svg>Contacto</a>
+    <button class="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
+  </div></header>
+  <main id="main" class="shell">
+    <div class="heading"><div><h1>Cursos</h1><p>Aprendé Blender a tu ritmo con proyectos guiados.</p></div></div><div class="products" data-gumroad-grid data-type="course">
+      <a class="product" href="https://minerdesign.gumroad.com/l/md_blender_principiantes" target="_blank" rel="noopener noreferrer">
+        <div class="cover"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div>
+        <div><small>Curso</small><h3>Blender para Principiantes</h3><p>Aprendé a modelar, iluminar y renderizar tus primeras escenas paso a paso.</p><span class="action">Ver en Gumroad <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+      </a>
+    </div>
   </main>
-  <footer class="footer" id="contacto">
-    <a href="index.html" class="brand footer-brand-lockup">
-      <img src="assets/logo-miner.svg" alt="Miner Design logo" />
-      <span class="brand-wordmark">
-        <span>MINER</span>
-        <span>DESIGN</span>
-      </span>
-    </a>
-
-    <div class="footer-socials">
-      <a href="https://www.youtube.com/@MinerDesign" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+  <footer id="contacto"><div class="shell foot">
+    <a class="brand" href="index.html"><img src="assets/logo-miner.svg" width="33" height="33" alt="">Miner <span>Design</span></a>
+    <a class="direct" href="mailto:contact.miner3d@gmail.com">contact.miner3d@gmail.com</a>
+    <div class="socials"><a href="https://www.youtube.com/@MinerDesign" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M23 12s0-3.4-.4-5c-.2-1-.9-1.8-1.9-2C18.9 4.5 12 4.5 12 4.5s-6.9 0-8.7.5c-1 .2-1.7 1-1.9 2C1 8.6 1 12 1 12s0 3.4.4 5c.2 1 .9 1.8 1.9 2 1.8.5 8.7.5 8.7.5s6.9 0 8.7-.5c1-.2 1.7-1 1.9-2 .4-1.6.4-5 .4-5z"></path>
           <path d="M10 15.5v-7l6 3.5-6 3.5z" class="social-icon-cut"></path>
@@ -90,9 +67,7 @@
           <circle cx="9.3" cy="12.2" r="1.4" class="discord-eye"></circle>
           <circle cx="14.7" cy="12.2" r="1.4" class="discord-eye"></circle>
         </svg>
-      </a>
-    </div>
-  </footer>
-  <script src="script.js"></script>
+      </a></div>
+  </div></footer>
 </body>
 </html>

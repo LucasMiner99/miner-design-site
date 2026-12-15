@@ -1,225 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucas Miner — 3D Environment Artist Portfolio</title>
-  <meta name="description" content="3D Environment Artist portfolio by Lucas Miner. Game environments, hard-surface assets, lighting, materials, and cinematic 3D work." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <title>Lucas Miner — 3D Environment Artist</title>
+  <meta name="description" content="Lead Environment Artist on Subliminal. Game environments, modular assets, materials, lighting and scene studies by Lucas Miner.">
+  <meta property="og:title" content="Lucas Miner — 3D Environment Artist">
+  <meta property="og:description" content="Lead Environment Artist on Subliminal. Game environments, modular assets, materials, lighting and scene studies by Lucas Miner.">
+  <meta property="og:image" content="https://minerdesign.xyz/assets/portfolio/subliminal/playplace2.webp">
+  <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/dm-sans-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="brand">
-      <img src="assets/logo-miner.svg" alt="Miner Design Logo" />
-      <span class="brand-wordmark">
-        <span>MINER</span>
-        <span>DESIGN</span>
-      </span>
-    </a>
-
-    <nav class="nav">
-      <a href="tutoriales.html" class="">Videos</a>
-      <a href="portfolio.html" class="active">Portfolio</a>
-      <a href="archivos.html" class="">Archivos</a>
-      <a href="cursos.html" class="">Cursos</a>
-      <a href="contacto.html" class="nav-button ">Contacto</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="shell bar">
+    <a class="brand" href="index.html"><img src="assets/logo-miner.svg" width="33" height="33" alt="">Miner <span>Design</span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="tutoriales.html">Videos</a>
+      <a href="portfolio.html" aria-current="page">Portfolio</a>
+      <a href="archivos.html">Files</a>
+      <a href="cursos.html">Courses</a>
     </nav>
-  </header>
-
-  <main class="inner-page portfolio-page">
-    <section class="page-hero portfolio-hero">
-      <span class="portfolio-kicker">Selected 3D Work</span>
-      <h1>Portfolio</h1>
-      <p>3D environment art, hard-surface assets, materials, lighting, and cinematic scene work by Lucas Miner.</p>
-
-      <div class="portfolio-highlight-row" aria-label="Portfolio highlights">
-        <div>
-          <strong>Steam</strong>
-          <span>Released title</span>
-        </div>
-        <div>
-          <strong>Lead Environment Artist</strong>
-          <span>Subliminal</span>
-        </div>
-        <div>
-          <strong>140+</strong>
-          <span>Five-star freelance projects</span>
-        </div>
-      </div>
+    <a class="btn contact" href="mailto:contact.miner3d@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 7 10-7"/></svg>Contact</a>
+    <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
+  </div></header>
+  <main id="main" class="shell">
+    <section class="profile">
+      <div><h1>Lucas Miner</h1><p>3D Environment Artist</p></div>
+      <div class="availability"><span class="kicker">Available for work</span><p>Argentina · Open to relocation &amp; remote work</p></div>
     </section>
-
-    <section class="section portfolio-overview" aria-label="Portfolio overview">
-      <a class="portfolio-project-card" href="#subliminal">
-        <img src="assets/portfolio/subliminal/playplace2.webp" alt="Subliminal playplace environment" loading="lazy">
-        <div class="portfolio-card-content">
-          <span>Game Production</span>
+    <nav class="projects" aria-label="Projects"><a href="#subliminal"><span>01</span> Subliminal</a><a href="#gta-scene"><span>02</span> GTA VI study</a><a href="#thompson"><span>03</span> Thompson</a></nav>
+    <article class="project" id="subliminal">
+      <div class="case">
+        <div class="gallery" data-gallery>
+          <div class="stage"><a class="shot" href="assets/portfolio/subliminal/playplace2.webp" data-label="Playplace · Main slides" aria-label="Enlarge — Playplace · Main slides"><img src="assets/portfolio/subliminal/playplace2.webp" alt="Playplace · Main slides" fetchpriority="high"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a></div>
+          <div class="rail"><strong aria-live="polite">Playplace · Main slides</strong>
+            <div class="step"><button aria-label="Previous image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output>01 / 08</output><button aria-label="Next image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
+          <div class="strip"><a href="assets/portfolio/subliminal/playplace2.webp" data-label="Playplace · Main slides" aria-current="true"><img src="assets/portfolio/subliminal/playplace2.webp" alt="Playplace · Main slides" loading="lazy"></a>
+            <a href="assets/portfolio/subliminal/waterworks2.webp" data-label="Waterworks · Pool deck" ><img src="assets/portfolio/subliminal/waterworks2.webp" alt="Waterworks · Pool deck" loading="lazy"></a>
+            <a href="assets/portfolio/subliminal/playplace1.webp" data-label="Playplace · Tunnel exit" ><img src="assets/portfolio/subliminal/playplace1.webp" alt="Playplace · Tunnel exit" loading="lazy"></a>
+            <a href="assets/portfolio/subliminal/waterworks1.webp" data-label="Waterworks · Walkway" ><img src="assets/portfolio/subliminal/waterworks1.webp" alt="Waterworks · Walkway" loading="lazy"></a>
+            <a href="assets/portfolio/subliminal/playplace3.webp" data-label="Playplace · Climbing frame" ><img src="assets/portfolio/subliminal/playplace3.webp" alt="Playplace · Climbing frame" loading="lazy"></a>
+            <a href="assets/portfolio/subliminal/hallway1.webp" data-label="Playroom · Forest mural" ><img src="assets/portfolio/subliminal/hallway1.webp" alt="Playroom · Forest mural" loading="lazy"></a>
+            <a href="assets/portfolio/subliminal/hallway3.webp" data-label="Connecting hallway" ><img src="assets/portfolio/subliminal/hallway3.webp" alt="Connecting hallway" loading="lazy"></a>
+            <a href="assets/portfolio/subliminal/hallway2.webp" data-label="Hallway · Low light" ><img src="assets/portfolio/subliminal/hallway2.webp" alt="Hallway · Low light" loading="lazy"></a></div>
+        </div>
+        <div class="spec">
+          <small>Game production</small>
           <h2>Subliminal</h2>
-          <p>Lead Environment Artist work for a Steam-released first-person psychological horror game.</p>
+          <h3>Lead Environment Artist</h3>
+          <p>I led environment art on this first-person horror game. My work covered set dressing, materials and lighting. In Playplace, bright plastic slides lead the eye through a darker maze of padded frames. In Waterworks, the paths wind between pools, railings and industrial pipes.</p>
+          <a class="action" href="https://store.steampowered.com/app/2300840/Subliminal/" target="_blank" rel="noopener noreferrer">View on Steam <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <a class="action" href="#breakdown">Asset breakdown <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
         </div>
-      </a>
-
-      <a class="portfolio-project-card" href="#thompson">
-        <img src="assets/portfolio/thompson/preview.webp" alt="Thompson hard-surface 3D asset" loading="lazy">
-        <div class="portfolio-card-content">
-          <span>Hard Surface Asset</span>
+      </div>
+      <section id="breakdown"><h3>Asset breakdown</h3>
+        <section class="kit"><h4>Modular kit</h4><div class="kit-grid"><figure><a class="shot" href="assets/portfolio/subliminal/modular-pieces.webp" data-label="Modular pieces" aria-label="Enlarge — Modular pieces"><img src="assets/portfolio/subliminal/modular-pieces.webp" alt="Modular pieces" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>Modular pieces</figcaption></figure>
+          <figure><a class="shot" href="assets/portfolio/subliminal/modular-pieces-wire.webp" data-label="Kit topology" aria-label="Enlarge — Kit topology"><img src="assets/portfolio/subliminal/modular-pieces-wire.webp" alt="Kit topology" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>Kit topology</figcaption></figure>
+          <figure><a class="shot" href="assets/portfolio/subliminal/modular-pieces-wire-2.webp" data-label="Frame topology" aria-label="Enlarge — Frame topology"><img src="assets/portfolio/subliminal/modular-pieces-wire-2.webp" alt="Frame topology" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>Frame topology</figcaption></figure></div></section>
+        <section class="kit"><h4>Memory Meter</h4><div class="kit-grid"><figure><a class="shot" href="assets/portfolio/subliminal/memory-meter-texture.webp" data-label="Textured prop" aria-label="Enlarge — Textured prop"><img src="assets/portfolio/subliminal/memory-meter-texture.webp" alt="Textured prop" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>Textured prop</figcaption></figure>
+          <figure><a class="shot" href="assets/portfolio/subliminal/memory-meter-wire.webp" data-label="UV layout and wireframe" aria-label="Enlarge — UV layout and wireframe"><img src="assets/portfolio/subliminal/memory-meter-wire.webp" alt="UV layout and wireframe" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>UV layout and wireframe</figcaption></figure></div></section>
+        <section class="kit"><h4>Character work</h4><div class="kit-grid"><figure><a class="shot" href="assets/portfolio/subliminal/smile-high.webp" data-label="High poly" aria-label="Enlarge — High poly"><img src="assets/portfolio/subliminal/smile-high.webp" alt="High poly" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>High poly</figcaption></figure>
+          <figure><a class="shot" href="assets/portfolio/subliminal/smile-low.webp" data-label="Topology" aria-label="Enlarge — Topology"><img src="assets/portfolio/subliminal/smile-low.webp" alt="Topology" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>Topology</figcaption></figure>
+          <figure><a class="shot" href="assets/portfolio/subliminal/smile-texture.webp" data-label="Textures" aria-label="Enlarge — Textures"><img src="assets/portfolio/subliminal/smile-texture.webp" alt="Textures" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>Textures</figcaption></figure>
+          <figure><a class="shot" href="assets/portfolio/subliminal/smile-fullbody.webp" data-label="Full body" aria-label="Enlarge — Full body"><img src="assets/portfolio/subliminal/smile-fullbody.webp" alt="Full body" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>Full body</figcaption></figure>
+          <figure><a class="shot" href="assets/portfolio/subliminal/smile-fullbody-wire.webp" data-label="Full body topology" aria-label="Enlarge — Full body topology"><img src="assets/portfolio/subliminal/smile-fullbody-wire.webp" alt="Full body topology" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a><figcaption>Full body topology</figcaption></figure></div></section></section>
+      <a class="next" href="#gta-scene">Next project <b>GTA VI · Scene study <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b></a>
+    </article>
+    <article class="project" id="gta-scene">
+      <div class="case">
+        <div class="gallery" data-gallery>
+          <div class="stage"><a class="shot" href="assets/portfolio/gta-scene/final.webp" data-label="Final render" aria-label="Enlarge — Final render"><img src="assets/portfolio/gta-scene/final.webp" alt="Final render" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a></div>
+          <div class="rail"><strong aria-live="polite">Final render</strong>
+            <div class="step"><button aria-label="Previous image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output>01 / 03</output><button aria-label="Next image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
+          <div class="strip"><a href="assets/portfolio/gta-scene/final.webp" data-label="Final render" aria-current="true"><img src="assets/portfolio/gta-scene/final.webp" alt="Final render" loading="lazy"></a>
+            <a href="assets/portfolio/gta-scene/gta-scene-recreation.webp" data-label="Scene layout" ><img src="assets/portfolio/gta-scene/gta-scene-recreation.webp" alt="Scene layout" loading="lazy"></a>
+            <a href="assets/portfolio/gta-scene/gta-scene-recreation-wire.webp" data-label="Wireframe" ><img src="assets/portfolio/gta-scene/gta-scene-recreation-wire.webp" alt="Wireframe" loading="lazy"></a></div>
+        </div>
+        <div class="spec">
+          <small>Personal environment</small>
+          <h2>GTA VI · Scene study</h2>
+          <h3>Lighting & composition</h3>
+          <p>A personal study inspired by GTA VI. I matched the camera angle and proportions of a raised coastal house, then used weathered wood, hard sunlight and palm shadows to give the exterior a sense of place.</p>
+          
+        </div>
+      </div>
+      
+      <a class="next" href="#thompson">Next project <b>Thompson <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b></a>
+    </article>
+    <article class="project" id="thompson">
+      <div class="case">
+        <div class="gallery" data-gallery>
+          <div class="stage"><a class="shot" href="assets/portfolio/thompson/preview.webp" data-label="Final render" aria-label="Enlarge — Final render"><img src="assets/portfolio/thompson/preview.webp" alt="Final render" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></svg></span></a></div>
+          <div class="rail"><strong aria-live="polite">Final render</strong>
+            <div class="step"><button aria-label="Previous image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output>01 / 03</output><button aria-label="Next image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
+          <div class="strip"><a href="assets/portfolio/thompson/preview.webp" data-label="Final render" aria-current="true"><img src="assets/portfolio/thompson/preview.webp" alt="Final render" loading="lazy"></a>
+            <a href="assets/portfolio/thompson/thompson-wire.webp" data-label="Wireframe" ><img src="assets/portfolio/thompson/thompson-wire.webp" alt="Wireframe" loading="lazy"></a>
+            <a href="assets/portfolio/thompson/thompson-texture.webp" data-label="Texture maps" ><img src="assets/portfolio/thompson/thompson-texture.webp" alt="Texture maps" loading="lazy"></a></div>
+        </div>
+        <div class="spec">
+          <small>Hard surface</small>
           <h2>Thompson</h2>
-          <p>A detailed weapon asset focused on clean modeling, textures, and presentation.</p>
+          <h3>Hard-surface modeling</h3>
+          <p>A personal asset study focused on the contrast between wood and worn metal. The breakdown shows the mesh and texture maps behind the final render.</p>
+          
         </div>
-      </a>
-
-      <a class="portfolio-project-card" href="#gta-scene">
-        <img src="assets/portfolio/gta-scene/final.webp" alt="GTA VI scene recreation" loading="lazy">
-        <div class="portfolio-card-content">
-          <span>Scene Recreation</span>
-          <h2>GTA VI Inspired Scene</h2>
-          <p>A personal cinematic scene study focused on mood, lighting, and composition.</p>
-        </div>
-      </a>
+      </div>
+      
+      <a class="next" href="#subliminal">Next project <b>Subliminal <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b></a>
+    </article>
+    <section class="bio">
+      <div><h2>Experience</h2><p>Lead Environment Artist on <i>Subliminal</i>, released on Steam in March 2026. My freelance work includes over 140 projects rated five stars.</p></div>
+      <div><h2>Tools</h2><p>Blender, Houdini, Substance Painter, Unreal Engine and Unity.</p></div>
     </section>
-
-    <section class="section project-showcase" id="subliminal">
-      <div class="project-head">
-        <div>
-          <span class="portfolio-kicker">Game Environment Work</span>
-          <h2>Subliminal</h2>
-          <p class="project-subtitle">Lead Environment Artist · Steam-released first-person psychological horror game.</p>
-        </div>
-        <div class="project-copy">
-          <p>Environment work created for <strong>Subliminal</strong>, with a focus on realistic spaces, atmosphere, set dressing, materials, lighting, and visual polish.</p>
-          <ul class="project-tags">
-            <li>Environment Art</li>
-            <li>Set Dressing</li>
-            <li>Materials</li>
-            <li>Lighting</li>
-            <li>Game-ready Assets</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="portfolio-gallery">
-        <figure class="portfolio-shot wide">
-          <img src="assets/portfolio/subliminal/playplace2.webp" alt="Subliminal playplace slide environment" loading="lazy">
-          <figcaption><span>Playplace Environment</span><small>Final environment, lighting and atmosphere.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot half">
-          <img src="assets/portfolio/subliminal/hallway1.webp" alt="Subliminal hallway environment" loading="lazy">
-          <figcaption><span>Hallway Environment</span><small>Realistic interior mood and scene composition.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot half">
-          <img src="assets/portfolio/subliminal/waterworks1.webp" alt="Subliminal waterworks environment" loading="lazy">
-          <figcaption><span>Waterworks Area</span><small>Industrial environment and visual polish.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot half">
-          <img src="assets/portfolio/subliminal/modular-pieces.webp" alt="Subliminal modular environment pieces" loading="lazy">
-          <figcaption><span>Modular Pieces</span><small>Game-ready environment pieces and asset presentation.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot half">
-          <img src="assets/portfolio/subliminal/modular-pieces-wire.webp" alt="Subliminal modular pieces wireframe" loading="lazy">
-          <figcaption><span>Wireframe Breakdown</span><small>Topology preview for modular environment work.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot third portrait">
-          <img src="assets/portfolio/subliminal/memory-meter-texture.webp" alt="Subliminal memory meter texture" loading="lazy">
-          <figcaption><span>Prop Texture</span><small>Texture pass for a game prop.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot third portrait">
-          <img src="assets/portfolio/subliminal/smile-high.webp" alt="Subliminal character high poly asset" loading="lazy">
-          <figcaption><span>High Poly Asset</span><small>High-detail sculpt/model presentation.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot third portrait">
-          <img src="assets/portfolio/subliminal/smile-texture.webp" alt="Subliminal texture sheet" loading="lazy">
-          <figcaption><span>Texture Work</span><small>Material and texture presentation.</small></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section project-showcase" id="thompson">
-      <div class="project-head">
-        <div>
-          <span class="portfolio-kicker">Hard Surface Asset</span>
-          <h2>Thompson</h2>
-          <p class="project-subtitle">Personal 3D asset focused on modeling, texture work and presentation.</p>
-        </div>
-        <div class="project-copy">
-          <p>A detailed hard-surface weapon asset built to show clean modeling, UVs, materials, and final render presentation.</p>
-          <ul class="project-tags">
-            <li>Hard Surface</li>
-            <li>Texturing</li>
-            <li>UVs</li>
-            <li>Rendering</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="portfolio-gallery compact">
-        <figure class="portfolio-shot wide">
-          <img src="assets/portfolio/thompson/preview.webp" alt="Thompson hard-surface asset final render" loading="lazy">
-          <figcaption><span>Final Presentation</span><small>Rendered preview of the asset.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot half">
-          <img src="assets/portfolio/thompson/thompson-wire.webp" alt="Thompson asset wireframe" loading="lazy">
-          <figcaption><span>Wireframe</span><small>Clean mesh and modeling breakdown.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot half">
-          <img src="assets/portfolio/thompson/thompson-texture.webp" alt="Thompson asset texture maps" loading="lazy">
-          <figcaption><span>Texture Maps</span><small>Texture work and material setup.</small></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section project-showcase" id="gta-scene">
-      <div class="project-head">
-        <div>
-          <span class="portfolio-kicker">Cinematic Scene Study</span>
-          <h2>GTA VI Inspired Scene</h2>
-          <p class="project-subtitle">Personal recreation focused on lighting, camera matching, mood and composition.</p>
-        </div>
-        <div class="project-copy">
-          <p>A stylized realistic scene recreation made as a visual study. The goal was to match the cinematic feeling, environment layout, and lighting language of the reference.</p>
-          <ul class="project-tags">
-            <li>Scene Recreation</li>
-            <li>Lighting</li>
-            <li>Composition</li>
-            <li>Rendering</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="portfolio-gallery compact">
-        <figure class="portfolio-shot wide">
-          <img src="assets/portfolio/gta-scene/final.webp" alt="Final GTA VI inspired scene recreation" loading="lazy">
-          <figcaption><span>Final Render</span><small>Final cinematic recreation.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot half">
-          <img src="assets/portfolio/gta-scene/gta-scene-recreation.webp" alt="GTA VI inspired scene recreation viewport" loading="lazy">
-          <figcaption><span>Scene Setup</span><small>Environment layout and camera composition.</small></figcaption>
-        </figure>
-        <figure class="portfolio-shot half">
-          <img src="assets/portfolio/gta-scene/gta-scene-recreation-wire.webp" alt="GTA VI inspired scene wireframe" loading="lazy">
-          <figcaption><span>Wireframe</span><small>Viewport breakdown of the scene.</small></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section portfolio-cta">
-      <h2>Available for 3D environment work</h2>
-      <p>Based in Argentina and open to relocation or remote work.</p>
-      <a href="contacto.html" class="button primary">Contact me</a>
-    </section>
+    <aside class="join"><div><h2>Work with me</h2><p>Argentina · Available for remote work and relocation</p></div><a class="btn primary" href="mailto:contact.miner3d@gmail.com">contact.miner3d@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></aside>
+    <dialog id="viewer" aria-label="Image viewer">
+      <div class="rail"><strong aria-live="polite"></strong><button aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+      <div class="canvas"><img alt=""></div>
+      <div class="step"><button aria-label="Previous image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output></output><button aria-label="Next image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </dialog>
   </main>
-
-  <footer class="footer" id="contacto">
-    <a href="index.html" class="brand footer-brand-lockup">
-      <img src="assets/logo-miner.svg" alt="Miner Design logo" />
-      <span class="brand-wordmark">
-        <span>MINER</span>
-        <span>DESIGN</span>
-      </span>
-    </a>
-
-    <div class="footer-socials">
-      <a href="https://www.youtube.com/@MinerDesign" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+  <footer id="contacto"><div class="shell foot">
+    <a class="brand" href="index.html"><img src="assets/logo-miner.svg" width="33" height="33" alt="">Miner <span>Design</span></a>
+    <a class="direct" href="mailto:contact.miner3d@gmail.com">contact.miner3d@gmail.com</a>
+    <div class="socials"><a href="https://www.youtube.com/@MinerDesign" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M23 12s0-3.4-.4-5c-.2-1-.9-1.8-1.9-2C18.9 4.5 12 4.5 12 4.5s-6.9 0-8.7.5c-1 .2-1.7 1-1.9 2C1 8.6 1 12 1 12s0 3.4.4 5c.2 1 .9 1.8 1.9 2 1.8.5 8.7.5 8.7.5s6.9 0 8.7-.5c1-.2 1.7-1 1.9-2 .4-1.6.4-5 .4-5z"></path>
           <path d="M10 15.5v-7l6 3.5-6 3.5z" class="social-icon-cut"></path>
@@ -246,9 +158,7 @@
           <circle cx="9.3" cy="12.2" r="1.4" class="discord-eye"></circle>
           <circle cx="14.7" cy="12.2" r="1.4" class="discord-eye"></circle>
         </svg>
-      </a>
-    </div>
-  </footer>
-  <script src="script.js"></script>
+      </a></div>
+  </div></footer>
 </body>
 </html>

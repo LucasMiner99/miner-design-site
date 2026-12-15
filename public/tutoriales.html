@@ -1,125 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miner Design — Videos</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- build: final-clean-v1 -->
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <title>Videos — Miner Design</title>
+  <meta name="description" content="Tutoriales de Blender y análisis de videojuegos por Lucas Miner.">
+  <meta property="og:title" content="Videos — Miner Design">
+  <meta property="og:description" content="Tutoriales de Blender y análisis de videojuegos por Lucas Miner.">
+  <meta property="og:image" content="https://minerdesign.xyz/assets/portfolio/gta-scene/final.webp">
+  <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/dm-sans-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="brand">
-      <img src="assets/logo-miner.svg" alt="Miner Design Logo" />
-      <span class="brand-wordmark">
-        <span>MINER</span>
-        <span>DESIGN</span>
-      </span>
-    </a>
-
-    <nav class="nav">
-      <a href="tutoriales.html" class="active">Videos</a>
-      <a href="portfolio.html" class="">Portfolio</a>
-      <a href="archivos.html" class="">Archivos</a>
-      <a href="cursos.html" class="">Cursos</a>
-      <a href="contacto.html" class="nav-button ">Contacto</a>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="top"><div class="shell bar">
+    <a class="brand" href="index.html"><img src="assets/logo-miner.svg" width="33" height="33" alt="">Miner <span>Design</span></a>
+    <nav id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="tutoriales.html" aria-current="page">Videos</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="archivos.html">Archivos</a>
+      <a href="cursos.html">Cursos</a>
     </nav>
-  </header>
-  <main class="inner-page">
-    <section class="page-hero">
-      <h1>Videos</h1>
-      <p>Últimos videos, guías y workflows para mejorar tus proyectos en Blender.</p>
-    </section>
-
-    <section class="section page-listing">
-      <div class="grid cards-4" data-youtube-grid data-limit="8">
-        <article class="card video-card">
-          <div class="thumb thumb-arch">
-            <span class="duration">18:45</span>
-          </div>
-          <h3>Exterior fotorrealista en Blender</h3>
-          <p>Iluminación, materiales y composición.</p>
-          <small>Hace 3 días</small>
-        </article>
-
-        <article class="card video-card">
-          <div class="thumb thumb-interior">
-            <span class="duration">22:10</span>
-          </div>
-          <h3>Interior realista en Blender</h3>
-          <p>Guía completa para escenas interiores.</p>
-          <small>Hace 1 semana</small>
-        </article>
-
-        <article class="card video-card">
-          <div class="thumb thumb-robot">
-            <span class="duration">15:33</span>
-          </div>
-          <h3>Materiales avanzados</h3>
-          <p>Shaders y texturas para renders pro.</p>
-          <small>Hace 2 semanas</small>
-        </article>
-
-        <article class="card video-card">
-          <div class="thumb thumb-nodes">
-            <span class="duration">11:27</span>
-          </div>
-          <h3>Geometry Nodes desde cero</h3>
-          <p>Workflow procedural para Blender.</p>
-          <small>Hace 3 semanas</small>
-        </article>
-        <article class="card video-card">
-          <div class="thumb thumb-arch">
-            <span class="duration">18:45</span>
-          </div>
-          <h3>Exterior fotorrealista en Blender</h3>
-          <p>Iluminación, materiales y composición.</p>
-          <small>Hace 3 días</small>
-        </article>
-
-        <article class="card video-card">
-          <div class="thumb thumb-interior">
-            <span class="duration">22:10</span>
-          </div>
-          <h3>Interior realista en Blender</h3>
-          <p>Guía completa para escenas interiores.</p>
-          <small>Hace 1 semana</small>
-        </article>
-
-        <article class="card video-card">
-          <div class="thumb thumb-robot">
-            <span class="duration">15:33</span>
-          </div>
-          <h3>Materiales avanzados</h3>
-          <p>Shaders y texturas para renders pro.</p>
-          <small>Hace 2 semanas</small>
-        </article>
-
-        <article class="card video-card">
-          <div class="thumb thumb-nodes">
-            <span class="duration">11:27</span>
-          </div>
-          <h3>Geometry Nodes desde cero</h3>
-          <p>Workflow procedural para Blender.</p>
-          <small>Hace 3 semanas</small>
-        </article>
-      </div>
-    </section>
+    <a class="btn contact" href="contacto.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 7 10-7"/></svg>Contacto</a>
+    <button class="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
+  </div></header>
+  <main id="main" class="shell">
+    <div class="heading"><div><h1>Videos</h1><p>Tutoriales de Blender y análisis de videojuegos desde la mirada de un artista 3D.</p></div><a class="btn" href="https://www.youtube.com/@MinerDesign" target="_blank" rel="noopener noreferrer">Canal de YouTube <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="cards" data-youtube-grid data-limit="8">
+      <a class="video" href="https://www.youtube.com/watch?v=BzHj2E7ncA8" target="_blank" rel="noopener noreferrer"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/BzHj2E7ncA8/hqdefault.jpg" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg></div><h3>¿De dónde salieron los Backrooms?</h3></a>
+      <a class="video" href="https://www.youtube.com/watch?v=ez9kUGW9QxI" target="_blank" rel="noopener noreferrer"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/ez9kUGW9QxI/hqdefault.jpg" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg></div><h3>Analizo GTA 6 como artista 3D</h3></a>
+      <a class="video" href="https://www.youtube.com/watch?v=w1Ry3kR1oCk" target="_blank" rel="noopener noreferrer"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/w1Ry3kR1oCk/hqdefault.jpg" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg></div><h3>Dale físicas a tu ropa en Blender</h3></a>
+      <a class="video" href="https://www.youtube.com/watch?v=IdilmEy0eL8" target="_blank" rel="noopener noreferrer"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/IdilmEy0eL8/hqdefault.jpg" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg></div><h3>Cómo usar las nuevas físicas de Blender 5.2</h3></a>
+    </div>
   </main>
-
-  <footer class="footer" id="contacto">
-    <a href="index.html" class="brand footer-brand-lockup">
-      <img src="assets/logo-miner.svg" alt="Miner Design logo" />
-      <span class="brand-wordmark">
-        <span>MINER</span>
-        <span>DESIGN</span>
-      </span>
-    </a>
-
-    <div class="footer-socials">
-      <a href="https://www.youtube.com/@MinerDesign" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+  <footer id="contacto"><div class="shell foot">
+    <a class="brand" href="index.html"><img src="assets/logo-miner.svg" width="33" height="33" alt="">Miner <span>Design</span></a>
+    <a class="direct" href="mailto:contact.miner3d@gmail.com">contact.miner3d@gmail.com</a>
+    <div class="socials"><a href="https://www.youtube.com/@MinerDesign" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M23 12s0-3.4-.4-5c-.2-1-.9-1.8-1.9-2C18.9 4.5 12 4.5 12 4.5s-6.9 0-8.7.5c-1 .2-1.7 1-1.9 2C1 8.6 1 12 1 12s0 3.4.4 5c.2 1 .9 1.8 1.9 2 1.8.5 8.7.5 8.7.5s6.9 0 8.7-.5c1-.2 1.7-1 1.9-2 .4-1.6.4-5 .4-5z"></path>
           <path d="M10 15.5v-7l6 3.5-6 3.5z" class="social-icon-cut"></path>
@@ -146,10 +67,7 @@
           <circle cx="9.3" cy="12.2" r="1.4" class="discord-eye"></circle>
           <circle cx="14.7" cy="12.2" r="1.4" class="discord-eye"></circle>
         </svg>
-      </a>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+      </a></div>
+  </div></footer>
 </body>
 </html>

@@ -1,159 +1,225 @@
-
-// YouTube auto loader.
-// The Worker endpoint /api/youtube reads the channel RSS feed and returns JSON.
-
-async function loadYouTubeVideos() {
-  const grids = document.querySelectorAll("[data-youtube-grid]");
-  if (!grids.length) return;
-
-  try {
-    const data = await fetchJsonWithRetry("/api/youtube?limit=8&v=ytapi1", 3);
-    const videos = Array.isArray(data.videos) ? data.videos : [];
-    if (!videos.length) return;
-
-    grids.forEach((grid) => {
-      const limit = Number(grid.dataset.limit) || videos.length;
-      grid.innerHTML = videos.slice(0, limit).map(renderVideoCard).join("");
-    });
-
-    bindMouseGlow();
-  } catch (error) {
-    console.warn("No se pudieron cargar los videos automáticos. Se dejan las cards de ejemplo.", error);
+"use strict";
+const one = (s, root = document) => root.querySelector(s);
+const all = (s, root = document) => [...root.querySelectorAll(s)];
+const menu = one(".menu");
+function toggleMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  one("#nav").classList.toggle("open", open);
+}
+menu.addEventListener("click", () => toggleMenu(menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", e => { if (!e.target.closest(".top")) toggleMenu(false); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && one("#nav.open")) { toggleMenu(false); menu.focus(); }
+});
+const wrap = (n, total) => (n + total) % total;
+const count = (n, total) => String(n + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+function controls(root, step) {
+  all("button", root).forEach((button, i) => button.addEventListener("click", () => step(i ? 1 : -1)));
+}
+function swipe(el, step) {
+  let start;
+  el.addEventListener("touchstart", e => { start = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+  el.addEventListener("touchend", e => {
+    if (!start || e.touches.length) return;
+    const end = e.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5) step(dx < 0 ? 1 : -1);
+    start = null;
+  }, {passive:true});
+}
+if (one(".hero")) {
+  let current = 0;
+  const images = all(".hero-art img");
+  function rotate(delta) {
+    current = wrap(current + delta, images.length);
+    images.forEach((img, i) => { img.hidden = current !== i; });
+    const link = one(".slider a");
+    link.textContent = images[current].dataset.title;
+    link.href = "portfolio.html#" + images[current].dataset.project;
   }
+  controls(one(".slider"), rotate);
+  swipe(one(".hero"), rotate);
 }
 
-async function fetchJsonWithRetry(url, attempts = 3) {
-  let lastError;
+function setupPortfolio() {
+  const projects = all(".project");
+  const tabs = all(".projects a");
+  const viewer = one("#viewer");
+  let move;
+  function selectProject(initial = false) {
+    if (viewer.open) viewer.close();
+    const target = document.getElementById(location.hash.slice(1));
+    const current = target?.closest(".project") || projects[0];
+    projects.forEach(p => { p.hidden = p !== current; });
+    tabs.forEach(tab => {
+      if (tab.hash === "#" + current.id) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    });
+    if (target?.id === "breakdown") target.scrollIntoView();
+    else if (!initial && (target?.classList.contains("project") || location.hash === "#waterworks")) one(".projects").scrollIntoView();
+  }
+  addEventListener("hashchange", () => selectProject());
+  tabs.forEach(tab => tab.addEventListener("click", e => {
+    if (tab.hash === location.hash) { e.preventDefault(); selectProject(); }
+  }));
+  selectProject(true);
 
-  for (let i = 0; i < attempts; i++) {
-    try {
-      const response = await fetch(url, { cache: "no-store" });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-      const data = await response.json();
-      if (data && Array.isArray(data.videos)) return data;
-
-      throw new Error("Respuesta inválida");
-    } catch (error) {
-      lastError = error;
-      await new Promise((resolve) => setTimeout(resolve, 450 * (i + 1)));
+  function openViewer(group, index, sync) {
+    move = delta => {
+      index = wrap(index + delta, group.length);
+      const item = group[index];
+      one("img", viewer).src = item.href;
+      one("img", viewer).alt = item.dataset.label;
+      one("strong", viewer).textContent = item.dataset.label;
+      one("output", viewer).textContent = count(index, group.length);
+      if (sync) sync(index);
+    };
+    move(0);
+    viewer.showModal();
+  }
+  controls(one(".step", viewer), d => move(d));
+  swipe(one(".canvas", viewer), d => move(d));
+  one(".rail button", viewer).onclick = () => viewer.close();
+  viewer.addEventListener("click", e => { if (e.target.matches(".canvas,dialog")) viewer.close(); });
+  function arrows(e, step) {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.altKey || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    step(e.key === "ArrowRight" ? 1 : -1);
+  }
+  viewer.addEventListener("keydown", e => arrows(e, move));
+  for (const gallery of all("[data-gallery]")) {
+    const stage = one(".stage a", gallery);
+    const strip = one(".strip",gallery);
+    const images = all("a",strip);
+    let index = 0;
+    function show(i) {
+      index = wrap(i, images.length);
+      const item = images[index];
+      const label = item.dataset.label;
+      stage.href = item.href;
+      stage.setAttribute("aria-label", "Enlarge — " + label);
+      one("img", stage).src = item.href;
+      one("img", stage).alt = label;
+      one("strong", gallery).textContent = label;
+      one("output", gallery).textContent = count(index, images.length);
+      one("[aria-current]", strip)?.removeAttribute("aria-current");
+      item.setAttribute("aria-current", "true");
+      const rect = item.getBoundingClientRect();
+      const box = strip.getBoundingClientRect();
+      if (rect.left < box.left || rect.right > box.right) strip.scrollLeft += rect.left - box.left - (box.width - rect.width) / 2;
     }
+    if (gallery.closest("#subliminal")) {
+      const followLink = () => {
+        if (location.hash === "#waterworks") show(1);
+        if (location.hash === "#subliminal") show(0);
+      };
+      followLink();
+      addEventListener("hashchange", followLink);
+    }
+    const step = d => show(index + d);
+    controls(gallery, step);
+    swipe(stage, step);
+    gallery.addEventListener("keydown", e => arrows(e, step));
+    images.forEach((a,i) => a.onclick = e => { e.preventDefault(); show(i); });
+    stage.onclick = e => { e.preventDefault(); openViewer(images, index, show); };
   }
-
-  throw lastError || new Error("Fetch error");
-}
-
-function renderVideoCard(video) {
-  return `
-    <a class="card video-card" href="${escapeHtml(video.url)}" target="_blank" rel="noopener noreferrer">
-      <div class="thumb youtube-thumb" style="background-image: url('${escapeHtml(video.thumbnail)}');">
-        <span class="duration">YouTube</span>
-      </div>
-      <h3>${escapeHtml(video.title)}</h3>
-      <small>${escapeHtml(video.publishedText || "")}</small>
-    </a>
-  `;
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
-function bindMouseGlow() {
-  const hoverTargets = document.querySelectorAll(
-    ".card, .portfolio-project-card, .portfolio-shot, .button, .community-button, .social-link, .nav-button, .download"
-  );
-
-  hoverTargets.forEach((element) => {
-    if (element.dataset.glowReady === "true") return;
-    element.dataset.glowReady = "true";
-
-    element.addEventListener("pointermove", (event) => {
-      const rect = element.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-
-      element.style.setProperty("--mx", `${x}px`);
-      element.style.setProperty("--my", `${y}px`);
-    });
+  all(".kit-grid").forEach(kit => {
+    const shots = all(".shot", kit);
+    shots.forEach((a,i) => a.onclick = e => { e.preventDefault(); openViewer(shots, i); });
   });
 }
+if (one(".projects")) setupPortfolio();
 
-bindMouseGlow();
-loadYouTubeVideos();
+const form = one("[data-contact-form]");
+if (form) {
+  const address = one(".address a");
+  one("[data-copy]").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      one("[role=status]").textContent = "Correo copiado";
+    } catch {
+      one("[role=status]").textContent = "Seleccioná el correo para copiarlo.";
+    }
+  };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const subject = data.get("subject").trim() || "Contacto desde Miner Design";
+    const body = "Nombre: " + data.get("name").trim() + "\nEmail: " + data.get("email").trim() + "\n\n" + data.get("message").trim();
+    location.href = address.href + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  };
+}
 
-
-// Gumroad auto loader.
-// The Worker endpoint /api/gumroad-products reads product metadata and cover images from Gumroad.
-
-async function loadGumroadProducts() {
-  const grids = document.querySelectorAll("[data-gumroad-grid]");
-  if (!grids.length) return;
-
-  try {
-    const response = await fetch("/api/gumroad-products?v=coverauto9");
-    if (!response.ok) throw new Error("Gumroad API error");
-
-    const data = await response.json();
-    const products = Array.isArray(data.products) ? data.products : [];
-    if (!products.length) return;
-
-    grids.forEach((grid) => {
-      const type = grid.dataset.type;
-      const limit = Number(grid.dataset.limit) || 99;
-      const filtered = products
-        .filter((product) => !type || product.type === type)
-        .slice(0, limit);
-
-      if (!filtered.length) return;
-
-      grid.innerHTML = filtered.map(renderGumroadCard).join("");
-    });
-
-    bindMouseGlow();
-  } catch (error) {
-    console.warn("No se pudieron cargar los productos de Gumroad. Se dejan las cards fallback.", error);
+// Keep working static links if the Worker or an upstream feed is unavailable.
+function external(url) {
+  try { const u = new URL(url); return u.protocol === "https:" ? u.href : ""; }
+  catch { return ""; }
+}
+function populate(grid, entries, isVideo) {
+  const template = one("a", grid);
+  const cards = [];
+  for (const item of entries) {
+    const href = external(item.url);
+    if (!href || !item.title) continue;
+    const card = template.cloneNode(true);
+    card.href = href;
+    one("h3", card).textContent = item.title;
+    if (isVideo) {
+      const cover = one("img",card);
+      cover.hidden = false;
+      cover.src = external(item.thumbnail) || "data:,";
+      one(".thumb",card).classList.remove("offline");
+      if (item.publishedText) {
+        const date = document.createElement("small");
+        date.textContent = item.publishedText;
+        card.append(date);
+      }
+    } else {
+      if (external(item.image)) {
+        const image = new Image();
+        image.alt = "";
+        image.loading = "lazy";
+        image.src = item.image;
+        one(".cover",card).replaceChildren(image);
+      }
+      if (item.label) one("small", card).textContent = item.label;
+      one("p", card).textContent = item.description || "";
+      one(".action",card).firstChild.textContent = item.cta || "Ver en Gumroad";
+    }
+    cards.push(card);
+  }
+  if (cards.length) grid.replaceChildren(...cards);
+}
+async function feed(path, key, grids) {
+  if (!grids.length || location.protocol === "file:") return;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(path, {signal: AbortSignal.timeout(8000)});
+      if (!response.ok) throw Error(response.status);
+      const entries = (await response.json())[key];
+      if (!Array.isArray(entries)) return;
+      for (const grid of grids) {
+        const filtered = entries.filter(it => !grid.dataset.type || it.type === grid.dataset.type);
+        populate(grid, filtered.slice(0, Number(grid.dataset.limit) || filtered.length), key === "videos");
+      }
+      return;
+    } catch {
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+    }
   }
 }
-
-function renderGumroadCard(product) {
-  const isCourse = product.type === "course";
-  const articleClass = isCourse ? "product-card" : "file-card";
-  const colorClass = isCourse ? "green" : "blue";
-  const buttonClass = isCourse ? "green-button" : "blue-button";
-  const labelClass = isCourse ? "badge green" : "tag blue";
-
-  const imageStyle = product.image
-    ? `style="background-image: url('${escapeHtml(product.image)}');"`
-    : "";
-
-  const fallbackClass = product.fallbackClass || (isCourse ? "thumb-lowpoly" : "thumb-materials");
-  const thumbClass = product.image ? "thumb gumroad-thumb" : `thumb ${fallbackClass}`;
-
-  const footer = "";
-
-  return `
-        <article class="card ${articleClass}">
-          <div class="${thumbClass}" ${imageStyle}></div>
-          <span class="${labelClass}">${escapeHtml(product.label || "")}</span>
-          <h3>${escapeHtml(product.title || "")}</h3>
-          <p>${escapeHtml(product.description || "")}</p>${footer}
-          <a href="${escapeHtml(product.url)}" class="download ${buttonClass}" target="_blank" rel="noopener noreferrer">
-            ${escapeHtml(product.cta || "Ver en Gumroad")}
-            <span class="icon icon-stroke">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m13 6 6 6-6 6"></path>
-              </svg>
-            </span>
-          </a>
-        </article>
-  `;
-}
-
-loadGumroadProducts();
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img.matches?.(".video img,.cover img")) {
+    img.hidden = true;
+    img.parentElement.classList.add("offline");
+  }
+}, true);
+all(".video img").forEach(img => {
+  if (img.complete && !img.naturalWidth) {
+    img.hidden = true;
+    img.parentElement.classList.add("offline");
+  }
+});
+feed("/api/youtube?limit=8&v=ytapi1", "videos", all("[data-youtube-grid]"));
+feed("/api/gumroad-products?v=coverauto9", "products", all("[data-gumroad-grid]"));
