@@ -106,7 +106,8 @@ footer{margin-top:72px;border-top:1px solid var(--line)}
 .profile{padding-bottom:38px}
 .profile h1{font-size:clamp(50px,5.3vw,78px)}
 .profile div:first-child p{font:600 clamp(20px,2vw,30px)/1.2 var(--font);letter-spacing:-.04em;margin-top:5px}
-.availability{padding-bottom:3px}
+.availability{display:flex;flex-direction:column;align-items:flex-end;padding-bottom:3px}
+.cv-download{margin-top:14px;min-height:38px;padding-inline:14px}
 .availability .kicker{justify-content:flex-end;color:var(--green)}
 .availability p{margin-top:6px;font-size:14px}
 .projects{border-block:1px solid var(--line);height:60px;gap:36px;color:var(--muted)}
@@ -173,7 +174,7 @@ form .btn{white-space:nowrap}
  .bar nav.open{display:block}.bar nav a{height:44px;font-size:16px}.bar [aria-current]::after{display:none}
  .case,.reach{grid-template-columns:minmax(0,1fr);gap:24px}.case{padding-block:20px 30px}.spec{padding:0}
  .profile,.heading,.join{align-items:flex-start;flex-direction:column}
- .availability .kicker{justify-content:flex-start}.profile{padding-block:32px 24px}
+ .availability{align-items:flex-start}.availability .kicker{justify-content:flex-start}.profile{padding-block:32px 24px}
  .kit-grid{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
  .deck{gap:12px}.foot{flex-wrap:wrap}.foot .direct{order:3;width:100%}.socials{gap:16px}
  .heading{padding-bottom:28px}.reach{padding-top:41px}.reach p{max-width:none}
