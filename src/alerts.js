@@ -56,11 +56,18 @@ export async function ensureAlertTable(env){
   )`).run();
 }
 
-export async function publishAlert(env,alert,broadcast){
+export async function publishAlert(env,alert,broadcast,source=''){
   await ensureAlertTable(env);
   const timestamp=Date.now();
   const safeAlert={type:alert.type,username:alert.username,count:alert.count||0,giftName:alert.giftName||'',createdAt:timestamp};
-  const result=await env.STREAMBOT_DB.prepare('INSERT INTO streambot_alert_events (created_at_ms,payload) VALUES (?,?)').bind(timestamp,JSON.stringify(safeAlert)).run();
+  if(source)safeAlert.source=source;
+  const result=source==='kick-chat'
+    ? await env.STREAMBOT_DB.prepare(`INSERT INTO streambot_alert_events (created_at_ms,payload)
+        SELECT ?,? WHERE NOT EXISTS (SELECT 1 FROM streambot_alert_events WHERE created_at_ms>=?
+        AND json_extract(payload,'$.source')='kick-chat' AND json_extract(payload,'$.username')=? COLLATE NOCASE)`)
+        .bind(timestamp,JSON.stringify(safeAlert),timestamp-60000,alert.username).run()
+    : await env.STREAMBOT_DB.prepare('INSERT INTO streambot_alert_events (created_at_ms,payload) VALUES (?,?)').bind(timestamp,JSON.stringify(safeAlert)).run();
+  if(!result.meta.changes)return null;
   const id=Number(result.meta?.last_row_id||0);
   const saved={...safeAlert,id};
   // La limpieza es oportunista y económica: solo se retienen hasta 100 avisos.

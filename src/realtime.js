@@ -10,7 +10,8 @@ export class OverlayRoom extends DurableObject {
   async fetch(request) {
     const upgrade = request.headers.get("Upgrade");
     if (upgrade && upgrade.toLowerCase() === "websocket") {
-      const role = request.headers.get("X-Miner-Role") === "control" ? "control" : "overlay";
+      const requestedRole = request.headers.get("X-Miner-Role");
+      const role = ['control', 'desktop'].includes(requestedRole) ? requestedRole : 'overlay';
       const username = String(request.headers.get("X-Miner-User") || "").slice(0, 80);
       const pair = new WebSocketPair();
       const [client, server] = Object.values(pair);

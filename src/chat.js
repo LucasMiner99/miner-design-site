@@ -31,6 +31,7 @@ export function normalizeKickChat(payload) {
   return {
     id: String(payload.message_id || crypto.randomUUID()).slice(0, 140),
     username,
+    userId: Number.isSafeInteger(Number(sender.user_id)) && Number(sender.user_id) > 0 ? Number(sender.user_id) : null,
     color: /^#[0-9a-f]{6}$/i.test(color) ? color : '#c9b4ff',
     badges,
     content,
@@ -75,16 +76,17 @@ function addEmotesToMap(map, value) {
 }
 
 // This endpoint hides the upstream API details from OBS and caches upstream hiccups.
-export async function sevenTvMap(env, config) {
+export async function sevenTvMap(env, config, {refresh=false,strict=false}={}) {
   if (!config.chat_7tv_enabled) return {};
   const id = String(config.kick_user_id || '').replace(/[^0-9]/g, '');
   const endpoints = ['https://7tv.io/v3/emote-sets/global'];
   if (id) endpoints.push(`https://7tv.io/v3/users/kick/${id}`);
   const bodies = await Promise.all(endpoints.map(async url => {
     try {
-      const resp = await fetch(url, { headers: { Accept: 'application/json' }, cf: { cacheTtl: 900, cacheEverything: true } });
+      const resp = await fetch(url, { headers: { Accept: 'application/json' }, signal:AbortSignal.timeout(8000), ...(refresh?{cache:'no-store'}:{cf: { cacheTtl: 900, cacheEverything: true }}) });
+      if(!resp.ok&&resp.status!==404&&strict)throw new Error('7TV no respondió. Se conservan los emotes anteriores; probá recargar en unos segundos.');
       return resp.ok ? await resp.json() : null;
-    } catch { return null; }
+    } catch(error) { if(strict)throw error;return null; }
   }));
   const map = Object.create(null);
   for (const data of bodies) addEmotesToMap(map, data);

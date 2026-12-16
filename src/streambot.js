@@ -1,4 +1,7 @@
 import { radialAlertRows, alertStyleDefaults } from './alert-style.mjs';
+import { handleDesktop, desktopCallback, storeDesktopChat, storeDesktopMetadataEvent } from './desktop-chat.js';
+import { activityFromKick, storeDesktopActivity } from './desktop-activity.js';
+import { recordCreditsEvent, reconcileCredits, creditsOverlay } from './stream-credits.js';
 import { hubRewardAdmin, ensureCreditRewards } from './hub-reward-admin.js';
 import { enqueueHubEvent, drainHubInbox } from './hub-gateway.js';
 import { alertFromKick, manualAlert, publicAlertConfig, allowedAlert, publishAlert, readAlertState } from "./alerts.js";
@@ -80,7 +83,7 @@ const DEFAULT_CONFIG = {
   alerts_renewal: true,
   alerts_gift: true,
   alerts_kicks: true,
-  // Raid/host son demostraciones manuales: Kick aún no publica esos webhooks.
+  // Las raids entrantes (hosts en Kick) llegan por el chat público de Miner Chat.
   alerts_raid: true,
   alerts_host: true,
   alerts_sound_enabled: true,
@@ -187,6 +190,8 @@ const EVENT_TYPES = [
   "channel.subscription.gifts",
   "kicks.gifted",
   "channel.reward.redemption.updated",
+  "livestream.metadata.updated",
+  "livestream.status.updated",
 ];
 
 export async function handleStreamBotRequest(request, env, ctx) {
@@ -198,11 +203,32 @@ export async function handleStreamBotRequest(request, env, ctx) {
   const path = url.pathname;
 
   try {
+    if(path==='/api/streambot/credits/state'&&request.method==='GET')return creditsOverlay(request,env.STREAMBOT_DB);
+    const desktopDeps = {
+      config: async () => Object.fromEntries(((await env.STREAMBOT_DB.prepare("SELECT key,value FROM streambot_settings WHERE key IN ('kick_user_id','kick_username')").all()).results||[]).map(row=>[row.key,row.value])),
+      exchange: (code, state) => exchangeKickCode(env, code, state),
+      saveToken: token => saveKickToken(env, token),
+      api: (route, method = 'GET', payload) => hubKickApi(env, route, method, payload),
+      emotes: (config,options) => sevenTvMap(env, config,options),
+      background: task => ctx.waitUntil(task),
+      broadcast: event => realtimeBroadcast(env, event, 'desktop'),
+      raid: async(owner,alert)=>{
+        if(!allowedAlert(await getConfig(env),alert))return;
+        const saved=await publishAlert(env,alert,event=>realtimeBroadcast(env,event,'overlay'),'kick-chat');
+        if(!saved)return;
+        const activity=await storeDesktopActivity(env.STREAMBOT_DB,owner,{id:'raid:'+saved.id,kind:'raid',
+          username:saved.username,count:saved.count,createdAt:saved.createdAt,updatedAt:saved.createdAt});
+        await realtimeBroadcast(env,{type:'desktop.activity',activity},'desktop');
+      },
+    };
+    if (path.startsWith('/api/streambot/desktop/')) return await handleDesktop(request, env, desktopDeps);
     if (path === "/api/streambot/webhook" && request.method === "POST") {
       return await handleWebhook(request, env, ctx);
     }
 
     if (path === "/api/streambot/oauth/callback" && request.method === "GET") {
+      const desktop = await desktopCallback(request, env, desktopDeps);
+      if (desktop) return desktop;
       return await oauthCallback(request, env);
     }
 
@@ -682,6 +708,9 @@ export async function handleStreamBotScheduled(env) {
 
   const config = await getConfig(env);
   // Corre cada minuto incluso si el dashboard/OBS están cerrados.
+  if(config.kick_user_id){
+    try{const observedAt=Date.now(),channel=(await hubKickApi(env,'/channels?broadcaster_user_id='+encodeURIComponent(config.kick_user_id))).data?.[0];if(channel)await reconcileCredits(env.STREAMBOT_DB,config.kick_user_id,channel,observedAt);}catch{console.warn('Credits stream reconciliation will retry');}
+  }
   if (config.cleaning_enabled) {
     try {
       await mutateCleaning(env, config);
@@ -740,7 +769,8 @@ async function oauthStart(request, env) {
   auth.searchParams.set("response_type", "code");
   auth.searchParams.set("client_id", env.KICK_CLIENT_ID);
   auth.searchParams.set("redirect_uri", redirectUri);
-  auth.searchParams.set("scope", "user:read channel:read channel:write channel:rewards:write chat:write events:subscribe");
+  const existingScopes=await env.STREAMBOT_DB.prepare("SELECT scope FROM streambot_oauth_tokens WHERE provider='kick'").first();
+  auth.searchParams.set("scope", [...new Set(('user:read channel:read channel:write channel:rewards:write chat:write events:subscribe '+(existingScopes?.scope||'')).split(/\s+/).filter(Boolean))].join(' '));
   auth.searchParams.set("state", state);
   auth.searchParams.set("code_challenge", challenge);
   auth.searchParams.set("code_challenge_method", "S256");
@@ -994,6 +1024,14 @@ async function handleWebhook(request, env, ctx) {
   let payload;
   try { payload = JSON.parse(new TextDecoder().decode(rawBytes)); }
   catch { return new Response("bad json", { status: 400 }); }
+  const desktopOwner = await env.STREAMBOT_DB.prepare("SELECT value FROM streambot_settings WHERE key='kick_user_id'").first();
+  if (desktopOwner?.value) await recordCreditsEvent(env.STREAMBOT_DB,desktopOwner.value,eventType,payload,messageId,Date.parse(request.headers.get('Kick-Event-Message-Timestamp'))||Date.now());
+  const activity=activityFromKick(eventType,payload,messageId,Date.parse(request.headers.get('Kick-Event-Message-Timestamp'))||Date.now());
+  if (activity && desktopOwner?.value && String(payload.broadcaster?.user_id) === String(desktopOwner.value)) {
+      // Persist before acknowledging Kick, independently of bot/OBS alert settings.
+      const saved=await storeDesktopActivity(env.STREAMBOT_DB,desktopOwner.value,activity);
+      if(saved)ctx.waitUntil(realtimeBroadcast(env,{type:'desktop.activity',activity:saved},'desktop'));
+  }
   // Durable enqueue must precede legacy deduplication so a failed first delivery can retry.
   await enqueueHubEvent(env, messageId, eventType, payload);
   ctx.waitUntil(drainHubInbox(env, id => acceptHubRedemption(env, id)));
@@ -1009,8 +1047,20 @@ async function handleWebhook(request, env, ctx) {
 async function processKickEvent(env, eventType, payload) {
   const config = await getConfig(env);
   try {
+    if (eventType === 'livestream.metadata.updated') {
+      await storeDesktopMetadataEvent(env.STREAMBOT_DB, config.kick_user_id, payload);
+    }
     // La capa del chat se alimenta del mismo evento firmado que los comandos.
     // No depende de bot_enabled (apagar el bot no apaga el overlay de chat).
+    if (eventType === 'chat.message.sent' && config.kick_user_id && String(config.kick_user_id) === String(payload.broadcaster?.user_id)) {
+      const desktopMessage = normalizeKickChat(payload);
+      if (desktopMessage) {
+        try {
+          await storeDesktopChat(env.STREAMBOT_DB, desktopMessage);
+          await realtimeBroadcast(env, { type: 'chat.message', message: desktopMessage }, 'desktop');
+        } catch (error) { console.error('Desktop chat storage failed:', error?.message); }
+      }
+    }
     if (eventType === "chat.message.sent" && config.chat_overlay_enabled) {
       const message = normalizeKickChat(payload);
       if (message && !(config.chat_hide_commands && message.content.startsWith("!"))) {
@@ -2440,6 +2490,7 @@ async function getKickAccessToken(env) {
     body: form,
   });
   const token = await parseApiResponse(res, "Renovar token Kick");
+  if(!token.scope)token.scope=row.scope;
   await saveKickToken(env, token);
   return token.access_token;
 }
